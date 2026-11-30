@@ -1,0 +1,100 @@
+{{- /* The four swim panels as one SVG. Args: qs (oldest first), nl, big (phone version). */ -}}
+{{- $qs := .qs }}{{ $nl := .nl }}{{ $big := .big -}}
+{{- $n := len $qs -}}
+{{- $W := cond $big 380.0 560.0 }}{{ $L := cond $big 40.0 46.0 }}{{ $R := cond $big 6.0 30.0 }}{{ $ph := cond $big 80.0 88.0 }}{{ $gap := 56.0 }}{{ $Tp := 30.0 -}}
+{{- $pw := sub $W (add $L $R) }}{{ $cw := div $pw (float $n) -}}
+{{- /* panel tops */ -}}
+{{- $sh := mul $ph 1.5 }}{{ $p1 := $Tp }}{{ $p2 := add $p1 (add $ph $gap) }}{{ $p3 := add $p2 (add $sh $gap) }}{{ $p4 := add $p3 (add (mul $ph 1.25) $gap) }}{{ $vh := mul $ph 0.9 -}}
+{{- $bot := add $p4 $vh }}{{ $H := add $bot (cond $big 56.0 44.0) -}}
+{{- /* pace range rounded to 10 s */ -}}
+{{- $lo := 1000.0 }}{{ $hi := 0.0 }}{{ range $qs }}{{ $lo = math.Min $lo .swim_pace_100_s }}{{ $hi = math.Max $hi .swim_pace_100_s }}{{ end -}}
+{{- $lo = mul 10 (math.Floor (div (sub $lo 2) 10)) }}{{ $hi = mul 10 (math.Ceil (div (add $hi 2) 10)) -}}
+{{- $smax := 10.0 }}{{ range $qs }}{{ with .swolf }}{{ $smax = math.Max $smax . }}{{ end }}{{ end }}{{ $smax = mul 10 (math.Ceil (div $smax 10)) -}}
+{{- $tmax := 10.0 }}{{ range $q := $qs }}{{ if and $q.swim_min $q.rest_min }}{{ $tmax = math.Max $tmax (add $q.swim_min $q.rest_min) }}{{ end }}{{ end }}{{ $tmax = mul 20 (math.Ceil (div (add $tmax 4) 20)) -}}
+<svg class="tr-chart" viewBox="0 0 {{ $W }} {{ $H }}" role="img" aria-label="{{ if $nl }}Zwemmen per kwartaal{{ else }}Swimming per quarter{{ end }}">
+
+  {{- /* ---- panel 1: pace ---- */ -}}
+  <text class="tr-panel-t" x="0" y="{{ sub $p1 16 }}">{{ if $nl }}Tempo per 100 m{{ else }}Pace per 100 m{{ end }}</text>
+  {{- range $v := seq (int $lo) 10 (int $hi) }}
+    {{- $y := sub (add $p1 $ph) (mul (div (sub (float $v) $lo) (sub $hi $lo)) $ph) }}
+  <line class="tr-grid-l" x1="{{ $L }}" x2="{{ sub $W $R }}" y1="{{ printf "%.1f" $y }}" y2="{{ printf "%.1f" $y }}"/>
+  {{- if eq (mod (sub $v (int $lo)) 20) 0 }}
+  <text class="tr-tick tr-mut" x="{{ sub $L 6 }}" y="{{ printf "%.1f" (add $y 4) }}" text-anchor="end">{{ printf "%d:%02d" (div $v 60) (mod $v 60) }}</text>
+  {{- end }}
+  {{- end }}
+  {{- $pts := slice }}
+  {{- range $i, $q := $qs }}{{ $pts = $pts | append (printf "%.1f,%.1f" (add $L (mul $cw (add (float $i) 0.5))) (sub (add $p1 $ph) (mul (div (sub $q.swim_pace_100_s $lo) (sub $hi $lo)) $ph))) }}{{ end }}
+  <polyline class="tr-line tr-line-big" points="{{ delimit $pts " " }}"/>
+  {{- range $i, $q := $qs }}
+    {{- $x := add $L (mul $cw (add (float $i) 0.5)) }}{{ $y := sub (add $p1 $ph) (mul (div (sub $q.swim_pace_100_s $lo) (sub $hi $lo)) $ph) }}{{ $p := int (math.Round $q.swim_pace_100_s) }}
+  <circle class="tr-med" cx="{{ printf "%.1f" $x }}" cy="{{ printf "%.1f" $y }}" r="3.6"/>
+  <text class="tr-val" x="{{ printf "%.1f" $x }}" y="{{ printf "%.1f" (sub $y 9) }}" text-anchor="middle">{{ printf "%d:%02d" (div $p 60) (mod $p 60) }}</text>
+  {{- end }}
+
+  {{- /* ---- panel 2: SWOLF = seconds + strokes per 25 m, stacked ---- */ -}}
+  <text class="tr-panel-t" x="0" y="{{ sub $p2 16 }}">SWOLF = <tspan class="tr-sw-sec-t">{{ if $nl }}seconden{{ else }}seconds{{ end }}</tspan> + <tspan class="tr-sw-str-t">{{ if $nl }}slagen{{ else }}strokes{{ end }}</tspan> per 25 m</text>
+  {{- range $v := seq 0 10 (int $smax) }}
+    {{- $y := sub (add $p2 $sh) (mul (div (float $v) $smax) $sh) }}
+  <line class="tr-grid-l" x1="{{ $L }}" x2="{{ sub $W $R }}" y1="{{ printf "%.1f" $y }}" y2="{{ printf "%.1f" $y }}"/>
+  {{- if eq (mod $v 20) 0 }}
+  <text class="tr-tick tr-mut" x="{{ sub $L 6 }}" y="{{ printf "%.1f" (add $y 4) }}" text-anchor="end">{{ $v }}</text>
+  {{- end }}
+  {{- end }}
+  {{- range $i, $q := $qs }}{{ if and $q.swolf $q.strokes }}
+    {{- $x := add $L (mul $cw (add (float $i) 0.5)) }}{{ $bw := math.Min 34 (mul $cw 0.6) }}
+    {{- $base := add $p2 $sh }}{{ $hk := mul (div $q.strokes $smax) $sh }}{{ $ht := mul (div (sub $q.swolf $q.strokes) $smax) $sh }}
+  <rect class="tr-sw-str" x="{{ printf "%.1f" (sub $x (div $bw 2)) }}" y="{{ printf "%.1f" (sub $base $hk) }}" width="{{ printf "%.1f" $bw }}" height="{{ printf "%.1f" $hk }}"/>
+  <rect class="tr-sw-sec" x="{{ printf "%.1f" (sub $x (div $bw 2)) }}" y="{{ printf "%.1f" (sub (sub $base $hk) $ht) }}" width="{{ printf "%.1f" $bw }}" height="{{ printf "%.1f" (sub $ht 1.5) }}"/>
+  <text class="tr-val" x="{{ printf "%.1f" $x }}" y="{{ printf "%.1f" (sub (sub (sub $base $hk) $ht) 5) }}" text-anchor="middle">{{ lang.FormatNumber 0 $q.swolf }}</text>
+  <text class="tr-in" x="{{ printf "%.1f" $x }}" y="{{ printf "%.1f" (sub $base (sub (div $hk 2) 4)) }}" text-anchor="middle">{{ lang.FormatNumber 0 $q.strokes }}</text>
+  {{- end }}{{ end }}
+
+  {{- /* ---- panel 3: session time = swimming + rest, stacked (minutes) ---- */ -}}
+  {{- $p3h := mul $ph 1.25 }}
+  <text class="tr-panel-t" x="0" y="{{ sub $p3 16 }}">{{ if $nl }}Trainingstijd = <tspan class="tr-tm-swim-t">zwemmen</tspan> + <tspan class="tr-tm-rest-t">rust</tspan> (min){{ else }}Session time = <tspan class="tr-tm-swim-t">swimming</tspan> + <tspan class="tr-tm-rest-t">rest</tspan> (min){{ end }}</text>
+  {{- range $v := seq 0 10 (int $tmax) }}
+    {{- $y := sub (add $p3 $p3h) (mul (div (float $v) $tmax) $p3h) }}
+  <line class="tr-grid-l" x1="{{ $L }}" x2="{{ sub $W $R }}" y1="{{ printf "%.1f" $y }}" y2="{{ printf "%.1f" $y }}"/>
+  {{- if eq (mod $v 20) 0 }}
+  <text class="tr-tick tr-mut" x="{{ sub $L 6 }}" y="{{ printf "%.1f" (add $y 4) }}" text-anchor="end">{{ $v }}</text>
+  {{- end }}
+  {{- end }}
+  {{- range $i, $q := $qs }}{{ if and $q.swim_min $q.rest_min }}
+    {{- $x := add $L (mul $cw (add (float $i) 0.5)) }}{{ $bw := math.Min 34 (mul $cw 0.6) }}
+    {{- $base := add $p3 $p3h }}{{ $hs := mul (div $q.swim_min $tmax) $p3h }}{{ $hr := mul (div $q.rest_min $tmax) $p3h }}
+  <rect class="tr-tm-swim" x="{{ printf "%.1f" (sub $x (div $bw 2)) }}" y="{{ printf "%.1f" (sub $base $hs) }}" width="{{ printf "%.1f" $bw }}" height="{{ printf "%.1f" $hs }}"><title>{{ lang.FormatNumber 0 $q.swim_min }} min, {{ $q.swim_m_per }} m</title></rect>
+  <rect class="tr-tm-rest" x="{{ printf "%.1f" (sub $x (div $bw 2)) }}" y="{{ printf "%.1f" (sub (sub $base $hs) $hr) }}" width="{{ printf "%.1f" $bw }}" height="{{ printf "%.1f" (sub $hr 1.5) }}"><title>{{ lang.FormatNumber 0 $q.rest_min }} min ({{ lang.FormatNumber 0 $q.rest_pct }} %)</title></rect>
+  <text class="tr-val" x="{{ printf "%.1f" $x }}" y="{{ printf "%.1f" (sub (sub (sub $base $hs) $hr) 5) }}" text-anchor="middle">{{ lang.FormatNumber 0 (add $q.swim_min $q.rest_min) }}</text>
+  <text class="tr-in" x="{{ printf "%.1f" $x }}" y="{{ printf "%.1f" (sub $base (sub (div $hs 2) 4)) }}" text-anchor="middle">{{ lang.FormatNumber 1 (div $q.swim_m_per 1000) }}{{ if not $big }} km{{ end }}</text>
+  <text class="tr-in tr-in-rest" x="{{ printf "%.1f" $x }}" y="{{ printf "%.1f" (sub (sub $base $hs) (sub (div $hr 2) 4)) }}" text-anchor="middle">{{ lang.FormatNumber 0 $q.rest_pct }}%</text>
+  {{- end }}{{ end }}
+
+  {{- /* ---- panel 4: volume, km per quarter ---- */ -}}
+  {{- $kmax := 5.0 }}{{ range $qs }}{{ with .swim_km }}{{ $kmax = math.Max $kmax . }}{{ end }}{{ end }}{{ $kmax = mul 10 (math.Ceil (div (add $kmax 3) 10)) }}
+  <text class="tr-panel-t" x="0" y="{{ sub $p4 16 }}">{{ if $nl }}Volume (km per kwartaal){{ else }}Volume (km per quarter){{ end }}</text>
+  {{- range $v := seq 0 10 (int $kmax) }}
+    {{- $y := sub (add $p4 $vh) (mul (div (float $v) $kmax) $vh) }}
+  <line class="tr-grid-l" x1="{{ $L }}" x2="{{ sub $W $R }}" y1="{{ printf "%.1f" $y }}" y2="{{ printf "%.1f" $y }}"/>
+  <text class="tr-tick tr-mut" x="{{ sub $L 6 }}" y="{{ printf "%.1f" (add $y 4) }}" text-anchor="end">{{ $v }}</text>
+  {{- end }}
+  {{- range $i, $q := $qs }}{{ with $q.swim_km }}
+    {{- $x := add $L (mul $cw (add (float $i) 0.5)) }}{{ $bw := math.Min 34 (mul $cw 0.6) }}{{ $h := mul (div . $kmax) $vh }}
+  <rect class="tr-vol{{ if $q.partial }} tr-vol-now{{ end }}" x="{{ printf "%.1f" (sub $x (div $bw 2)) }}" y="{{ printf "%.1f" (sub (add $p4 $vh) $h) }}" width="{{ printf "%.1f" $bw }}" height="{{ printf "%.1f" $h }}"><title>{{ $q.quarter }}: {{ lang.FormatNumber 1 . }} km</title></rect>
+  <text class="tr-val" x="{{ printf "%.1f" $x }}" y="{{ printf "%.1f" (sub (sub (add $p4 $vh) $h) 5) }}" text-anchor="middle">{{ lang.FormatNumber 0 . }}</text>
+  {{- end }}{{ end }}
+
+  {{- /* ---- quarter axis ---- */ -}}
+  <line class="tr-axis" x1="{{ $L }}" x2="{{ sub $W $R }}" y1="{{ $bot }}" y2="{{ $bot }}"/>
+  {{- range $i, $q := $qs }}
+    {{- $x := add $L (mul $cw (add (float $i) 0.5)) }}
+  {{- $qn := replace (substr $q.quarter 5) "Q" (cond $nl "K" "Q") }}{{ $yr := substr $q.quarter 0 4 }}
+  {{- if $big }}
+  <text class="tr-tick" x="{{ printf "%.1f" $x }}" y="{{ add $bot 16 }}" text-anchor="middle">{{ $qn }}{{ if $q.partial }}*{{ end }}</text>
+  {{- if or (eq $i 0) (eq $qn (cond $nl "K1" "Q1")) }}<text class="tr-tick tr-mut" x="{{ printf "%.1f" $x }}" y="{{ add $bot 32 }}" text-anchor="middle">{{ $yr }}</text>{{ end }}
+  <text class="tr-tick tr-mut" x="{{ printf "%.1f" $x }}" y="{{ add $bot 48 }}" text-anchor="middle">{{ $q.swim_n }}×</text>
+  {{- else }}
+  <text class="tr-tick" x="{{ printf "%.1f" $x }}" y="{{ add $bot 16 }}" text-anchor="middle">{{ $yr }} {{ $qn }}{{ if $q.partial }}*{{ end }}</text>
+  <text class="tr-tick tr-mut" x="{{ printf "%.1f" $x }}" y="{{ add $bot 34 }}" text-anchor="middle">{{ $q.swim_n }}×</text>
+  {{- end }}
+  {{- end }}
+</svg>

@@ -1,0 +1,17 @@
+{{ define "main" }}
+{{- $nl := eq .Language.Lang "nl" -}}
+{{- $d := site.Data.training -}}
+<h1>{{ .Title }}</h1>
+{{- if not (and $d $d.swim) }}
+<p>{{ if $nl }}Nog geen zwemdata.{{ else }}No swimming data yet.{{ end }}</p>
+{{- else }}
+<p>{{ if $nl -}}
+Werk in uitvoering: statistiek op mijn eigen zwemdata, elke avond bijgewerkt vanuit mijn Garmin-horloge.
+{{- else -}}
+Work in progress: statistics on my own swimming data, updated every evening from my Garmin watch.
+{{- end }} <span class="tr-muted">{{ if $nl }}Bijgewerkt{{ else }}Updated{{ end }}: {{ time.Format "2 January 2006" (time.AsTime $d.updated) }}.</span></p>
+
+<h2>{{ if $nl }}Per kwartaal{{ else }}By quarter{{ end }}</h2>
+{{ partial "training/swim.html" (dict "swim" $d.swim "cleaning" $d.cleaning "quarters" $d.quarters "nl" $nl) }}
+{{- end }}
+{{ end }}

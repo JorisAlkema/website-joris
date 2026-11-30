@@ -4,7 +4,7 @@ date = 2024-08-21
 author = "Joris D.C. Alkema"
 tags = ["embedded systems", "security", "machine learning"]
 description = "A short account of my BSc thesis on clock glitches, embedded neural networks, and the gap between simulated faults and hardware measurements."
-draft = false
+draft = true  # archived: kept in the repo, not published
 style = "research-article.css"
 +++
 
