@@ -2,69 +2,16 @@
 {{- $nl := eq .Language.Lang "nl" -}}
 {{- $d := site.Data.training -}}
 <h1>{{ .Title }}</h1>
-{{- if not $d }}
-<p>{{ if $nl }}Nog geen trainingsdata.{{ else }}No training data yet.{{ end }}</p>
+{{- if not (and $d $d.swim) }}
+<p>{{ if $nl }}Nog geen zwemdata.{{ else }}No swimming data yet.{{ end }}</p>
 {{- else }}
-{{- $T := dict
-  "intro" (cond $nl "Trainingsdata van mijn Garmin-horloge, dagelijks bijgewerkt. Ik loop middellange afstand (800 m tot 5 km) en zwem één keer per week." "Training data from my Garmin watch, updated daily. I run middle distance (800 m to 5 km) and swim once a week.")
-  "updated" (cond $nl "Bijgewerkt" "Updated")
-  "run" (cond $nl "Hardlopen" "Running")
-  "swim" (cond $nl "Zwemmen" "Swimming")
--}}
-<p>{{ $T.intro }} <span class="tr-muted">{{ $T.updated }}: {{ time.Format "2 January 2006" (time.AsTime $d.updated) }}.</span></p>
+<p>{{ if $nl -}}
+Werk in uitvoering: statistiek op mijn eigen zwemdata, elke avond bijgewerkt vanuit mijn Garmin-horloge.
+{{- else -}}
+Work in progress: statistics on my own swimming data, updated every evening from my Garmin watch.
+{{- end }} <span class="tr-muted">{{ if $nl }}Bijgewerkt{{ else }}Updated{{ end }}: {{ time.Format "2 January 2006" (time.AsTime $d.updated) }}.</span></p>
 
-{{/* ---------------------------------------------------------------- PBs */}}
-<h2>{{ if $nl }}Persoonlijke records{{ else }}Personal bests{{ end }}</h2>
-{{- $n := 0 }}
-<div class="tr-pb-group">
-  <div class="tr-pb-head">{{ $T.run }}</div>
-  <div class="tr-pb-row">
-  {{- range $d.pbs }}
-    <div class="tr-pb">
-      <div class="tr-pb-ev">{{ .event }}</div>
-      <div class="tr-pb-t">{{ .time }}{{ with .split_of }}{{ $n = add $n 1 }}<sup>{{ $n }}</sup>{{ end }}</div>
-      <div class="tr-pb-sub">{{ .pace }} /km · {{ time.Format "Jan 2006" (time.AsTime .date) }}</div>
-    </div>
-  {{- end }}
-  </div>
-</div>
-<div class="tr-pb-group">
-  <div class="tr-pb-head">{{ $T.swim }} <span class="tr-h-sub">{{ if $nl }}vrije slag, 25 m-bad{{ else }}freestyle, 25 m pool{{ end }}</span></div>
-  <div class="tr-pb-row">
-  {{- range $d.swim.pbs }}
-    <div class="tr-pb">
-      <div class="tr-pb-ev">{{ .event }}</div>
-      <div class="tr-pb-t">{{ .time }}</div>
-      <div class="tr-pb-sub">{{ .pace_100 }} /100 m · {{ time.Format "Jan 2006" (time.AsTime .date) }}</div>
-    </div>
-  {{- end }}
-  </div>
-</div>
-{{- $k := 0 }}
-{{- range $d.pbs }}{{ with .split_of }}{{ $k = add $k 1 }}
-<p class="tr-note"><sup>{{ $k }}</sup> {{ $r := replaceRE ` [\d.]+ km$` "" . }}{{ if $nl }}5 km-tussentijd in de {{ $r }}.{{ else }}5 km split in the {{ $r }}.{{ end }}</p>
-{{- end }}{{ end }}
-
-{{/* ---------------------------------------------------------------- calendar */}}
-<h2>{{ if $nl }}Trainingslog{{ else }}Training log{{ end }}</h2>
-{{ partial "training/log.html" (dict "rows" $d.log "nl" $nl) }}
-
-{{/* ---------------------------------------------------------------- intervals */}}
-{{- with $d.key_sessions }}
-<h2>{{ if $nl }}Laatste intervaltrainingen{{ else }}Latest interval sessions{{ end }}</h2>
-{{ partial "training/sessions.html" (dict "rows" . "nl" $nl) }}
-{{- end }}
-
-{{/* ---------------------------------------------------------------- year over year */}}
-<h2>{{ if $nl }}Kilometers per jaar{{ else }}Distance per year{{ end }}</h2>
-{{ partial "training/yearkm.html" (dict "years" $d.year_km "breaks" $d.breaks "nl" $nl) }}
-
-{{/* ---------------------------------------------------------------- quarters */}}
 <h2>{{ if $nl }}Per kwartaal{{ else }}By quarter{{ end }}</h2>
-{{ partial "training/quarters.html" (dict "rows" $d.quarters "breaks" $d.breaks "nl" $nl) }}
-
-{{/* ---------------------------------------------------------------- swimming */}}
-<h2>{{ $T.swim }}</h2>
-{{ partial "training/swim.html" (dict "swim" $d.swim "quarters" $d.quarters "nl" $nl) }}
+{{ partial "training/swim.html" (dict "swim" $d.swim "cleaning" $d.cleaning "quarters" $d.quarters "nl" $nl) }}
 {{- end }}
 {{ end }}

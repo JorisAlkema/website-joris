@@ -9,6 +9,6 @@ Ik ben Research Associate aan de Universiteit Leiden, in de Network Science Grou
 
 Daarnaast werk ik parttime als Platform Engineer (MLOps) bij Braincreators, waar ik het Kubernetes-platform, de CI/CD-pipelines en de ML-infrastructuur van het bedrijf bouw en onderhoud.
 
-Ik heb een master Informatica aan de Universiteit Leiden afgerond. Mijn masterscriptie heeft geleid tot mijn eerste paper, [*Fast and Effective Search for Budgeted Network Anonymization*](/en/blog/network-anonymization/), die is geaccepteerd voor [COMPLEX NETWORKS 2026](https://complexnetworks.org/). In mijn bachelorscriptie onderzocht ik [het effect van klokglitches op neurale netwerken](/en/blog/clock-glitches/) op embedded hardware (Engelstalig).
+Ik heb een master Informatica aan de Universiteit Leiden afgerond. Mijn masterscriptie heeft geleid tot mijn eerste paper, [*Fast and Effective Search for Budgeted Network Anonymization*](/en/blog/network-anonymization/), die is geaccepteerd voor [COMPLEX NETWORKS 2026](https://complexnetworks.org/). In mijn bachelorscriptie onderzocht ik het effect van klokglitches op neurale netwerken op embedded hardware.
 
 Buiten mijn werk hardloop en zwem ik, beide met meer enthousiasme dan snelheid. Meer in mijn [CV](/resume.pdf).

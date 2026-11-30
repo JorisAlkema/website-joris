@@ -123,3 +123,119 @@
 .tr-break-t{fill:var(--mut)!important;font-size:11px}
 .tr-mob{display:none}
 @media(max-width:600px){.tr-desk{display:none}.tr-mob{display:block}}
+
+/* Four-week calendar */
+.tr-month .tr-run-km{font-size:11px;font-variant-numeric:tabular-nums}
+.tr-wk{font-size:14px;font-variant-numeric:tabular-nums}
+.tr-run{fill:var(--g3);stroke:var(--g1);stroke-width:.8}
+.tr-run-int,.tr-run-race{fill:var(--accbg);stroke:var(--acc)}
+.tr-swim{fill:var(--stalebg);stroke:var(--stale);stroke-width:.8}
+.tr-badge{fill:var(--bg);stroke:var(--g2);stroke-width:.8}
+.tr-ic-bolt{fill:var(--acc)}
+.tr-ic-flag{fill:var(--acc);stroke:var(--acc);stroke-width:1;stroke-linejoin:round}
+.tr-ic-wave{fill:none;stroke:var(--stale);stroke-width:1.3;stroke-linecap:round}
+.tr-day-rest{fill:var(--g2)}
+.tr-day-fut{fill:none;stroke:var(--g3)}
+.tr-legend-row{display:flex;flex-wrap:wrap;gap:.3em 1.2em;font-size:.85em;color:var(--mut)}
+.tr-legend-row span{display:inline-flex;align-items:center;gap:.35em}
+.tr-key{width:1.1em;height:1.1em;overflow:visible}
+
+/* Interval progression */
+.tr-iv{stroke:var(--fg);stroke-width:1.1}
+.tr-iv-short{fill:var(--bg)}
+.tr-iv-mid{fill:var(--g2);stroke:var(--g1)}
+.tr-iv-long{fill:var(--fg)}
+.tr-iv-hr{fill:var(--g1)}
+.tr-trend{fill:none;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+.tr-trend-long{stroke:var(--fg)}
+.tr-trend-short{stroke:var(--fg);stroke-dasharray:4 3}
+.tr-trend-hr{stroke:var(--fg)}
+.tr-gap{fill:var(--row);fill-opacity:.5}
+figcaption .tr-legend-row{margin-bottom:.3em}
+.tr-line-swolf{fill:none;stroke:var(--stale);stroke-width:1.6;stroke-dasharray:5 3;stroke-linejoin:round}
+.tr-swolf-pt{fill:var(--bg);stroke:var(--stale);stroke-width:1.4}
+.tr-chart .tr-swolf-t{fill:var(--stale)}
+.tr-line-strokes{fill:none;stroke:var(--g1);stroke-width:1.4;stroke-linejoin:round}
+.tr-strokes-pt{fill:var(--bg);stroke:var(--g1);stroke-width:1.3}
+
+/* Interval cards per rep distance */
+.tr-iv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1em 1.4em;margin:.6em 0 1.4em}
+.tr-ivc{border-top:.75px solid var(--fg);padding-top:.3em}
+.tr-spark{display:block;width:100%;height:auto;margin:.35em 0 .2em;overflow:visible}
+.tr-spark-l{fill:none;stroke:var(--g2);stroke-width:1.2;stroke-linejoin:round}
+.tr-spark-p{fill:var(--bg);stroke:var(--fg);stroke-width:1.2}
+.tr-spark-last{fill:var(--acc);stroke:var(--acc)}
+@media(max-width:600px){.tr-iv-grid{grid-template-columns:repeat(2,1fr);gap:1em}}
+
+/* Speed curve */
+.tr-sc-all{fill:none;stroke:var(--g2);stroke-width:.9}
+.tr-sc-now{fill:var(--g3)}
+.tr-sc-line{fill:none;stroke:var(--g1);stroke-width:1.3;stroke-dasharray:4 3;stroke-linejoin:round}
+.tr-sc-line-now{stroke:var(--fg);stroke-width:1.8;stroke-dasharray:none}
+.tr-sc-pt{fill:var(--bg);stroke:var(--g1);stroke-width:1.3}
+.tr-sc-pt-now{fill:var(--fg);stroke:var(--fg)}
+.tr-sc-pb{fill:var(--acc)}
+.tr-chart .tr-sc-pb-t{fill:var(--acc)}
+.tr-gym{fill:var(--row);stroke:var(--g1);stroke-width:.8}
+.tr-ic-gym{fill:none;stroke:var(--fg);stroke-width:1.6;stroke-linecap:round}
+
+/* Dumbbell: fastest pace per duration, last year vs this year */
+.tr-chart .tr-ev-l{font-size:14px}
+.tr-db{stroke:var(--g2);stroke-width:2}
+.tr-db-up{stroke:var(--fg);stroke-opacity:.55}
+.tr-db-old{fill:var(--bg);stroke:var(--g1);stroke-width:1.5}
+.tr-db-new{fill:var(--fg);stroke:var(--bg);stroke-width:2}
+.tr-chart .tr-db-t{font-size:14px;font-variant-numeric:tabular-nums}
+.tr-chart .tr-db-g{fill:var(--acc);font-weight:700}
+.tr-chart .tr-db-p{font-weight:700}
+.tr-chart .tr-db-m{fill:var(--mut)}
+.tr-ref{stroke:var(--acc);stroke-width:1;stroke-opacity:.7}
+.tr-chart .tr-ref-t{fill:var(--acc);font-size:11px}
+.tr-chart .tr-db-how{font-size:12px;font-weight:400}
+
+/* Aerobic efficiency */
+.tr-ef-row{grid-template-columns:repeat(3,1fr);margin:.4em 0 0}
+@media(max-width:600px){.tr-ef-row{grid-template-columns:repeat(3,1fr)}}
+.tr-up{color:var(--acc)}
+.tr-ef-pt{fill:var(--g2);fill-opacity:.8}
+.tr-ef-line{stroke:var(--fg);stroke-width:2.2}
+
+/* Fitness-fatigue model */
+.tr-fit-area{fill:var(--fill);fill-opacity:.35}
+.tr-fit-line{fill:none;stroke:var(--fg);stroke-width:2;stroke-linejoin:round}
+.tr-fat-line{fill:none;stroke:var(--g1);stroke-width:.9;stroke-opacity:.6;stroke-linejoin:round}
+.tr-fit-race{fill:var(--acc);stroke:var(--bg);stroke-width:1.5}
+.tr-fit-reg{stroke:var(--g1);stroke-width:1.2;stroke-dasharray:5 3}
+.tr-fit-warm{stroke-dasharray:4 3;stroke:var(--g1)}
+.tr-fit-tick{stroke:var(--acc);stroke-width:.7;stroke-opacity:.5}
+.tr-chart .tr-fit-lbl{font-size:11px;fill:var(--acc)}
+.tr-fit-band{fill:var(--fill);fill-opacity:.16}
+.tr-fit-now{fill:var(--bg);stroke:var(--fg);stroke-width:2}
+.tr-fit-warm{stroke-dasharray:4 3;stroke:var(--g1)}
+.tr-fit-tick{stroke:var(--acc);stroke-width:.7;stroke-opacity:.5}
+.tr-chart .tr-fit-lbl{font-size:11px;fill:var(--acc)}
+.tr-fit-band{fill:var(--fill);fill-opacity:.16}
+.tr-fit-now{fill:var(--bg);stroke:var(--fg);stroke-width:2}
+.tr-chart .tr-fit-nowt{font-weight:700;font-size:14px}
+.tr-line-med{fill:none;stroke:var(--g1);stroke-width:1.2;stroke-dasharray:4 3}
+.tr-med-pt{fill:var(--bg);stroke:var(--g1);stroke-width:1.2}
+.tr-clean{font-size:.9em;margin:.3em 0 1em}
+.tr-clean li{margin:.15em 0}
+/* Swim panels */
+.tr-grid-l{stroke:var(--row);stroke-width:.5}
+.tr-chart .tr-panel-t{font-size:13px;font-style:italic}
+.tr-sw-sec{fill:var(--g3)}
+.tr-sw-str{fill:var(--stale);fill-opacity:.75}
+.tr-chart .tr-sw-sec-t{fill:var(--mut)}
+.tr-chart .tr-sw-str-t{fill:var(--stale)}
+.tr-chart .tr-in{font-size:11px;fill:var(--bg)}
+.tr-tm-swim{fill:var(--g1)}
+.tr-tm-rest{fill:var(--g3)}
+.tr-chart .tr-tm-swim-t{fill:var(--g1)}
+.tr-chart .tr-tm-rest-t{fill:var(--mut)}
+.tr-chart .tr-in-rest{fill:var(--fg)}
+.tr-sw-trend{fill:none;stroke:var(--acc);stroke-width:1.6;stroke-linejoin:round}
+.tr-chart .tr-sw-delta{fill:var(--acc);font-style:normal;font-weight:700}
+.tr-chart .tr-val-s{font-size:11px}
+.tr-vol{fill:var(--stale);fill-opacity:.55}
+.tr-vol-now{fill-opacity:.25;stroke:var(--stale);stroke-dasharray:3 2}

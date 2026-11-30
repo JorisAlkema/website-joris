@@ -4,5 +4,5 @@ url = "/sport/"
 layout = "training"
 translationKey = "training"
 style = "training.css"
-description = "Hardlopen en zwemmen: persoonlijke records, kwartaaloverzicht, weekkilometers en recente trainingen."
+description = "Werk in uitvoering: statistiek en data science op mijn eigen zwemdata."
 +++

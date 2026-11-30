@@ -1,42 +1,30 @@
-{{- /* Swimming (25 m pool) per quarter: pace per 100 m as a line with the value
-     written at each point, and SWOLF as a row of numbers under the axis.
-     Args: swim, quarters (newest first), nl. */ -}}
+{{- /* Swimming per quarter as four small panels on one quarter axis, each with
+     its own scale and a light grid: pace per 100 m (line), SWOLF as a stacked
+     bar of seconds + strokes per 25 m, metres per session (bars) and the share
+     of session time spent resting (line). Pace, SWOLF and strokes come from
+     freestyle sets of at least 100 m. Then a short note on the cleaning.
+     Args: swim, cleaning, quarters (newest first), nl. */ -}}
 {{- $s := .swim }}{{ $nl := .nl -}}
 {{- $qs := slice }}{{ range .quarters }}{{ $qs = $qs | append . }}{{ end -}}
 {{- $qs = sort $qs "quarter" "asc" -}}
 {{- $qs = where $qs "swim_n" ">" 0 -}}
-<p>{{ if $nl }}{{ $s.count }} trainingen in een 25 m-bad, samen {{ lang.FormatNumber 0 $s.total_km }} km.{{ else }}{{ $s.count }} sessions in a 25 m pool, {{ lang.FormatNumber 0 $s.total_km }} km in total.{{ end }}</p>
+<p>{{ if $nl }}{{ $s.count }} trainingen, samen {{ lang.FormatNumber 0 $s.total_km }} km.{{ else }}{{ $s.count }} sessions, {{ lang.FormatNumber 0 $s.total_km }} km in total.{{ end }}</p>
 {{- with $qs }}
-{{- $n := len $qs -}}
-{{- $W := 560.0 }}{{ $H := 250.0 }}{{ $L := 74.0 }}{{ $R := 24.0 }}{{ $Tp := 26.0 }}{{ $ph := 130.0 -}}
-{{- $bot := add $Tp $ph }}{{ $pw := sub $W (add $L $R) }}{{ $step := div $pw (float (math.Max 1 (sub $n 1))) -}}
-{{- $lo := 1000.0 }}{{ $hi := 0.0 }}{{ range $qs }}{{ $lo = math.Min $lo .swim_pace_100_s }}{{ $hi = math.Max $hi .swim_pace_100_s }}{{ end -}}
-{{- $lo = sub $lo 4 }}{{ $hi = add $hi 4 -}}
 <figure class="tr-fig">
-<svg class="tr-chart" viewBox="0 0 {{ $W }} {{ $H }}" role="img" aria-label="{{ if $nl }}Zwemtempo per kwartaal{{ else }}Swim pace per quarter{{ end }}">
-  <text class="tr-tick tr-mut" x="0" y="{{ add $Tp 4 }}">{{ if $nl }}tempo{{ else }}pace{{ end }}</text>
-  <text class="tr-tick tr-mut" x="0" y="{{ add $Tp 18 }}">/100 m</text>
-  {{- $pts := slice }}
-  {{- range $i, $q := $qs }}
-    {{- $x := add $L (mul (float $i) $step) }}
-    {{- $y := sub $bot (mul (div (sub $q.swim_pace_100_s $lo) (sub $hi $lo)) $ph) }}
-    {{- $pts = $pts | append (printf "%.1f,%.1f" $x $y) }}
-  {{- end }}
-  <polyline class="tr-line tr-line-big" points="{{ delimit $pts " " }}"/>
-  {{- range $i, $q := $qs }}
-    {{- $x := add $L (mul (float $i) $step) }}
-    {{- $y := sub $bot (mul (div (sub $q.swim_pace_100_s $lo) (sub $hi $lo)) $ph) }}
-    {{- $p := int (math.Round $q.swim_pace_100_s) }}
-    <circle class="tr-med" cx="{{ printf "%.1f" $x }}" cy="{{ printf "%.1f" $y }}" r="3.6"/>
-    <text class="tr-val" x="{{ printf "%.1f" $x }}" y="{{ printf "%.1f" (sub $y 9) }}" text-anchor="middle">{{ printf "%d:%02d" (div $p 60) (mod $p 60) }}</text>
-    <text class="tr-tick" x="{{ printf "%.1f" $x }}" y="{{ add $bot 26 }}" text-anchor="middle">{{ replace $q.quarter "Q" (cond $nl "K" "Q") }}{{ if $q.partial }}*{{ end }}</text>
-    <text class="tr-tick tr-mut" x="{{ printf "%.1f" $x }}" y="{{ add $bot 46 }}" text-anchor="middle">{{ $q.swim_n }}×</text>
-    <text class="tr-tick" x="{{ printf "%.1f" $x }}" y="{{ add $bot 66 }}" text-anchor="middle">{{ with $q.swolf }}{{ . }}{{ else }}–{{ end }}</text>
-  {{- end }}
-  <line class="tr-axis" x1="{{ sub $L 10 }}" x2="{{ add (sub $W $R) 10 }}" y1="{{ add $bot 12 }}" y2="{{ add $bot 12 }}"/>
-  <text class="tr-tick tr-mut" x="0" y="{{ add $bot 46 }}">{{ if $nl }}trainingen{{ else }}sessions{{ end }}</text>
-  <text class="tr-tick tr-mut" x="0" y="{{ add $bot 66 }}">SWOLF</text>
-</svg>
-<figcaption>{{ if $nl }}Gemiddeld tempo per 100 m in een 25 m-bad, zonder rust. SWOLF: seconden plus slagen per baan; lager is beter.{{ else }}Average pace per 100 m in a 25 m pool, without rest. SWOLF: seconds plus strokes per length; lower is better.{{ end }}</figcaption>
+<div class="tr-desk">{{ partial "training/swimchart.html" (dict "qs" $qs "nl" $nl) }}</div>
+<div class="tr-mob">{{ partial "training/swimchart.html" (dict "qs" $qs "nl" $nl "big" true) }}</div>
+<figcaption>{{ if $nl -}}
+Gemiddelden per training, per kwartaal; volume is het totaal per kwartaal. Onderaan het aantal trainingen. In de tijdbalken: de gezwommen afstand en het aandeel rust. * lopend kwartaal.
+{{- else -}}
+Averages per session, per quarter; volume is the total per quarter. The number of sessions is at the bottom. Inside the time bars: the distance swum and the share of rest. * current quarter.
+{{- end }}</figcaption>
 </figure>
+{{- end }}
+{{- with .cleaning }}
+<h2>{{ if $nl }}Opschoning{{ else }}Cleaning{{ end }}</h2>
+<p class="tr-clean">{{ if $nl -}}
+Tempo, SWOLF en slagen komen alleen uit sets vrije slag van minstens 100 m zonder rust ({{ .set_lengths }} van {{ .lengths }} banen): 50 m is meestal sprint of techniek, en 75 m wijst meestal op een gemist keerpunt. Het horloge telt slagen aan één arm, dus één slag is een hele armcyclus (zoals in Garmins eigen SWOLF). Voor SWOLF en slagen vallen nog {{ .flagged }} banen af die het horloge waarschijnlijk verkeerd telde: een gemist of extra keerpunt, een pauze, of een aantal slagen ver van het gebruikelijke. Openwater telt niet mee.
+{{- else -}}
+Pace, SWOLF and strokes come only from freestyle sets of at least 100 m without rest ({{ .set_lengths }} of {{ .lengths }} lengths): 50 m is mostly sprints or drills, and 75 m usually means a missed turn. The watch counts strokes on one arm, so one stroke is a full arm cycle (as in Garmin's own SWOLF). For SWOLF and strokes, another {{ .flagged }} lengths the watch probably got wrong are left out: a missed or extra turn, a pause, or a stroke count far from the usual. Open water is left out.
+{{- end }}</p>
 {{- end }}

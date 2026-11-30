@@ -9,6 +9,6 @@ I am a Research Associate at Leiden University, where I work in the Network Scie
 
 Alongside this, I work part-time as a Platform Engineer (MLOps) at Braincreators, where I build and maintain the company's Kubernetes platform, CI/CD pipelines and ML infrastructure.
 
-I hold an MSc in Computer Science from Leiden University. My MSc thesis led to my first paper, [*Fast and Effective Search for Budgeted Network Anonymization*](/en/blog/network-anonymization/), which has been accepted at [COMPLEX NETWORKS 2026](https://complexnetworks.org/). My BSc thesis studied [the effect of clock glitches on neural networks](/en/blog/clock-glitches/) running on embedded hardware.
+I hold an MSc in Computer Science from Leiden University. My MSc thesis led to my first paper, [*Fast and Effective Search for Budgeted Network Anonymization*](/en/blog/network-anonymization/), which has been accepted at [COMPLEX NETWORKS 2026](https://complexnetworks.org/). My BSc thesis studied the effect of clock glitches on neural networks running on embedded hardware.
 
 Outside work I run and swim, both with more enthusiasm than speed. More in my [CV](/resume.pdf).
