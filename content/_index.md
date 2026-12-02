@@ -5,7 +5,7 @@ title: "Home"
 
 {{< home-photo alt="Joris Alkema op een wandelpad in het bos." >}}
 
-Ik ben Research Associate aan de Universiteit Leiden, in de Network Science Group binnen [PLANET-NL](https://www.planetnl.org/), een samenwerking met de Universiteit van Amsterdam. Onder begeleiding van prof. Frank Takes werk ik eraan om sociale netwerkdata op populatieschaal, gebaseerd op afgeschermde microdata van het Centraal Bureau voor de Statistiek (CBS), bruikbaar te maken voor onderzoek zonder dat individuen herkenbaar zijn.
+Ik ben Research Associate aan de Universiteit Leiden, in de Network Science Group binnen [PLANET-NL](https://www.planetnl.org/), een samenwerking met de Universiteit van Amsterdam. Onder begeleiding van prof. Frank Takes werk ik aan algoritmes voor sociale netwerk annonymizatie op populatieschaal, gebaseerd op microdata van het Centraal Bureau voor de Statistiek (CBS).
 
 Daarnaast werk ik parttime als Platform Engineer (MLOps) bij Braincreators, waar ik het Kubernetes-platform, de CI/CD-pipelines en de ML-infrastructuur van het bedrijf bouw en onderhoud.
 
