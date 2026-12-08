@@ -1,32 +1,32 @@
 {
- "updated": "2026-11-30T15:49:11Z",
+ "updated": "2026-12-08T13:32:44Z",
  "swim": {
-  "count": 84,
-  "total_km": 109.9,
+  "count": 86,
+  "total_km": 111.8,
   "since": "2025-04-17"
  },
  "cleaning": {
-  "pool_swims": 91,
-  "used": 84,
+  "pool_swims": 93,
+  "used": 86,
   "open_water": 6,
-  "lengths": 4397,
-  "set_lengths": 2849,
-  "flagged": 40
+  "lengths": 4474,
+  "set_lengths": 2917,
+  "flagged": 41
  },
  "quarters": [
   {
    "quarter": "2026 Q4",
    "partial": true,
-   "swim_km": 8.1,
-   "swim_n": 8,
+   "swim_km": 10.1,
+   "swim_n": 10,
    "swim_pace_100": "1:34",
    "swim_pace_100_s": 93.5,
-   "swim_m_per": 1020,
-   "rest_pct": 45.0,
-   "swim_min": 15.8,
-   "rest_min": 12.9,
+   "swim_m_per": 1000,
+   "rest_pct": 44.0,
+   "swim_min": 15.6,
+   "rest_min": 12.2,
    "swolf": 34.0,
-   "strokes": 10.1
+   "strokes": 10.2
   },
   {
    "quarter": "2026 Q3",
