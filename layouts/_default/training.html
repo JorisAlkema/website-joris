@@ -1,6 +1,6 @@
 {{ define "main" }}
 {{- $nl := eq .Language.Lang "nl" -}}
-{{- $d := site.Data.training -}}
+{{- $d := hugo.Data.training -}}
 <h1>{{ .Title }}</h1>
 {{- if not (and $d $d.swim) }}
 <p>{{ if $nl }}Nog geen zwemdata.{{ else }}No swimming data yet.{{ end }}</p>
