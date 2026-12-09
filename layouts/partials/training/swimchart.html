@@ -32,7 +32,7 @@
   {{- end }}
 
   {{- /* ---- panel 2: SWOLF = seconds + strokes per 25 m, stacked ---- */ -}}
-  <text class="tr-panel-t" x="0" y="{{ sub $p2 16 }}">SWOLF = <tspan class="tr-sw-sec-t">{{ if $nl }}seconden{{ else }}seconds{{ end }}</tspan> + <tspan class="tr-sw-str-t">{{ if $nl }}slagen{{ else }}strokes{{ end }}</tspan> per 25 m</text>
+  <text class="tr-panel-t" x="0" y="{{ sub $p2 16 }}">SWOLF&#160;=&#160;<tspan class="tr-sw-sec-t">{{ if $nl }}seconden{{ else }}seconds{{ end }}</tspan>&#160;+&#160;<tspan class="tr-sw-str-t">{{ if $nl }}slagen{{ else }}strokes{{ end }}</tspan>&#160;per 25 m</text>
   {{- range $v := seq 0 10 (int $smax) }}
     {{- $y := sub (add $p2 $sh) (mul (div (float $v) $smax) $sh) }}
   <line class="tr-grid-l" x1="{{ $L }}" x2="{{ sub $W $R }}" y1="{{ printf "%.1f" $y }}" y2="{{ printf "%.1f" $y }}"/>
@@ -51,7 +51,8 @@
 
   {{- /* ---- panel 3: session time = swimming + rest, stacked (minutes) ---- */ -}}
   {{- $p3h := mul $ph 1.25 }}
-  <text class="tr-panel-t" x="0" y="{{ sub $p3 16 }}">{{ if $nl }}Trainingstijd = <tspan class="tr-tm-swim-t">zwemmen</tspan> + <tspan class="tr-tm-rest-t">rust</tspan> (min){{ else }}Session time = <tspan class="tr-tm-swim-t">swimming</tspan> + <tspan class="tr-tm-rest-t">rest</tspan> (min){{ end }}</text>
+  <text class="tr-panel-t" x="0" y="{{ sub $p3 30 }}">{{ if $nl }}Trainingstijd&#160;=&#160;<tspan class="tr-tm-swim-t">zwemmen</tspan>&#160;+&#160;<tspan class="tr-tm-rest-t">rust</tspan>&#160;(min){{ else }}Session time&#160;=&#160;<tspan class="tr-tm-swim-t">swimming</tspan>&#160;+&#160;<tspan class="tr-tm-rest-t">rest</tspan>&#160;(min){{ end }}</text>
+  <text class="tr-tick tr-mut" x="0" y="{{ sub $p3 12 }}">{{ if $nl }}% = deel van de trainingstijd in rust{{ else }}% = share of session time spent resting{{ end }}</text>
   {{- range $v := seq 0 10 (int $tmax) }}
     {{- $y := sub (add $p3 $p3h) (mul (div (float $v) $tmax) $p3h) }}
   <line class="tr-grid-l" x1="{{ $L }}" x2="{{ sub $W $R }}" y1="{{ printf "%.1f" $y }}" y2="{{ printf "%.1f" $y }}"/>
