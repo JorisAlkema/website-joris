@@ -5,7 +5,7 @@ copyright = '© Joris D.C. Alkema'
 
 enableRobotsTXT = true
 defaultContentLanguage = 'nl'
-disableKinds = ['rss']
+disableKinds = ['rss', 'taxonomy', 'term']
 
 [languages.nl]
   languageName = "NL 🇳🇱"
@@ -25,20 +25,15 @@ disableKinds = ['rss']
     url = "/resume.pdf"
     weight = 30
   [[languages.nl.menu.main]]
-    identifier = "blog"
-    name = "Blog"
-    url = "/blog/"
+    identifier = "publications"
+    name = "Publicaties"
+    url = "/publications/"
     weight = 40
   [[languages.nl.menu.main]]
     identifier = "training"
     name = "Sport"
     url = "/sport/"
     weight = 45
-  [[languages.nl.menu.main]]
-    identifier = "tags"
-    name = "Tags"
-    url = "/tags/"
-    weight = 50
 
 [languages.en]
   languageName = "en-UK 🇬🇧"
@@ -58,20 +53,15 @@ disableKinds = ['rss']
     url = "/resume.pdf"
     weight = 30
   [[languages.en.menu.main]]
-    identifier = "blog"
-    name = "Blog"
-    url = "/blog/"
+    identifier = "publications"
+    name = "Publications"
+    url = "/en/publications/"
     weight = 40
   [[languages.en.menu.main]]
     identifier = "training"
     name = "Sport"
     url = "/en/sport/"
     weight = 45
-  [[languages.en.menu.main]]
-    identifier = "tags"
-    name = "Tags"
-    url = "/tags/"
-    weight = 50
 
 # BearBlog specific settings
 [params]

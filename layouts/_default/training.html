@@ -6,9 +6,9 @@
 <p>{{ if $nl }}Nog geen zwemdata.{{ else }}No swimming data yet.{{ end }}</p>
 {{- else }}
 <p>{{ if $nl -}}
-Werk in uitvoering: statistiek op mijn eigen zwemdata, elke avond bijgewerkt vanuit mijn Garmin-horloge.
+Werk in uitvoering: statistiek op mijn eigen zwemdata van mijn Garmin-horloge.
 {{- else -}}
-Work in progress: statistics on my own swimming data, updated every evening from my Garmin watch.
+Work in progress: statistics on my own swimming data from my Garmin watch.
 {{- end }} <span class="tr-muted">{{ if $nl }}Bijgewerkt{{ else }}Updated{{ end }}: {{ time.Format "2 January 2006" (time.AsTime $d.updated) }}.</span></p>
 
 <h2>{{ if $nl }}Per kwartaal{{ else }}By quarter{{ end }}</h2>
