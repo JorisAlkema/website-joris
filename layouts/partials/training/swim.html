@@ -8,7 +8,7 @@
 {{- $qs := slice }}{{ range .quarters }}{{ $qs = $qs | append . }}{{ end -}}
 {{- $qs = sort $qs "quarter" "asc" -}}
 {{- $qs = where $qs "swim_n" ">" 0 -}}
-<p>{{ if $nl }}{{ $s.count }} trainingen, samen {{ lang.FormatNumber 0 $s.total_km }} km.{{ else }}{{ $s.count }} sessions, {{ lang.FormatNumber 0 $s.total_km }} km in total.{{ end }}</p>
+<p>{{ if $nl }}{{ $s.count }} trainingen in een 25 m-bad, samen {{ lang.FormatNumber 0 $s.total_km }} km.{{ else }}{{ $s.count }} sessions in a 25 m pool, {{ lang.FormatNumber 0 $s.total_km }} km in total.{{ end }}</p>
 {{- with $qs }}
 <figure class="tr-fig">
 <div class="tr-desk">{{ partial "training/swimchart.html" (dict "qs" $qs "nl" $nl) }}</div>
@@ -23,8 +23,8 @@ Averages per session, per quarter; volume is the total per quarter. The number o
 {{- with .cleaning }}
 <h2>{{ if $nl }}Opschoning{{ else }}Cleaning{{ end }}</h2>
 <p class="tr-clean">{{ if $nl -}}
-Tempo, SWOLF en slagen komen alleen uit sets vrije slag van minstens 100 m zonder rust ({{ .set_lengths }} van {{ .lengths }} banen): 50 m is meestal sprint of techniek, en 75 m wijst meestal op een gemist keerpunt. Het horloge telt slagen aan één arm, dus één slag is een hele armcyclus (zoals in Garmins eigen SWOLF). Voor SWOLF en slagen vallen nog {{ .flagged }} banen af die het horloge waarschijnlijk verkeerd telde: een gemist of extra keerpunt, een pauze, of een aantal slagen ver van het gebruikelijke. Openwater telt niet mee.
+Tempo, SWOLF en slagen komen alleen uit sets vrije slag van minstens 100 m zonder rust ({{ .set_lengths }} van {{ .lengths }} banen): 50 m is meestal sprint of techniek, en 75 m wijst meestal op een gemist keerpunt. Het horloge telt slagen aan één arm, dus één slag is een hele armcyclus (zoals in Garmins eigen SWOLF). Voor SWOLF en slagen vallen nog {{ .flagged }} banen af die het horloge waarschijnlijk verkeerd telde: een gemist of extra keerpunt, een pauze, of een aantal slagen ver van het gebruikelijke. {{ sub .pool_swims .used }} andere badtrainingen (in een 50 m-bad, of zonder zo'n set) en openwater tellen nergens in mee, ook niet in het volume.
 {{- else -}}
-Pace, SWOLF and strokes come only from freestyle sets of at least 100 m without rest ({{ .set_lengths }} of {{ .lengths }} lengths): 50 m is mostly sprints or drills, and 75 m usually means a missed turn. The watch counts strokes on one arm, so one stroke is a full arm cycle (as in Garmin's own SWOLF). For SWOLF and strokes, another {{ .flagged }} lengths the watch probably got wrong are left out: a missed or extra turn, a pause, or a stroke count far from the usual. Open water is left out.
+Pace, SWOLF and strokes come only from freestyle sets of at least 100 m without rest ({{ .set_lengths }} of {{ .lengths }} lengths): 50 m is mostly sprints or drills, and 75 m usually means a missed turn. The watch counts strokes on one arm, so one stroke is a full arm cycle (as in Garmin's own SWOLF). For SWOLF and strokes, another {{ .flagged }} lengths the watch probably got wrong are left out: a missed or extra turn, a pause, or a stroke count far from the usual. {{ sub .pool_swims .used }} other pool swims (in a 50 m pool, or without such a set) and open water are left out entirely, including from the volume.
 {{- end }}</p>
 {{- end }}
