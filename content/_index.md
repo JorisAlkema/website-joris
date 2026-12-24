@@ -5,7 +5,9 @@ title: "Home"
 
 {{< home-photo alt="Joris Alkema op een wandelpad in het bos." >}}
 
-Ik ben parttime onderzoeker aan de Universiteit Leiden. Ik ontwikkel algoritmes om sociale netwerken te anonimiseren. Daarvoor werk ik met data op populatieschaal van CBS Microdata Services. Dat doe ik in de Network Science Group, met prof. Frank Takes als begeleider. Het onderzoek hoort bij [PLANET-NL](https://www.planetnl.org/), een samenwerking met de Universiteit van Amsterdam.
+Hoi, ik ben Joris.
+
+Ik werk als parttime onderzoeker aan de Universiteit Leiden, in de Network Science Group binnen [PLANET-NL](https://www.planetnl.org/), een samenwerking met de Universiteit van Amsterdam. Onder begeleiding van prof. Frank Takes werk ik aan algoritmes die sociale netwerken op populatieschaal anonimiseren. Die netwerken zijn opgebouwd uit gegevens van CBS Microdata Services.
 
 Daarnaast werk ik parttime als platform engineer (MLOps) bij Braincreators. Daar werk ik mee aan het Kubernetes-platform, dat op OpenStack draait. Met Terraform richt ik onder meer servers en netwerktoegang in, en ik werk aan CI/CD-pipelines en ML-infrastructuur.
 
