@@ -7,6 +7,8 @@ description = "Publicaties van Joris D.C. Alkema."
 aliases = ["/blog/"]
 +++
 
+ORCID: [0009-0001-2816-4467](https://orcid.org/0009-0001-2816-4467)
+
 ## Te verschijnen
 
 ### Fast and Effective Search for Budgeted Network Anonymization
