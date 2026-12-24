@@ -8,8 +8,8 @@ defaultContentLanguage = 'nl'
 disableKinds = ['rss', 'taxonomy', 'term']
 
 [languages.nl]
-  languageName = "NL 🇳🇱"
-  languageCode = "nl-nl"
+  label = "NL 🇳🇱"
+  locale = "nl-nl"
   contentDir = "content"
   weight = 1
 
@@ -36,8 +36,8 @@ disableKinds = ['rss', 'taxonomy', 'term']
     weight = 45
 
 [languages.en]
-  languageName = "en-UK 🇬🇧"
-  languageCode = "en-gb"
+  label = "en-UK 🇬🇧"
+  locale = "en-gb"
   contentDir = "content.en"
   weight = 2
 
