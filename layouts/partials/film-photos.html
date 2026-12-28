@@ -1,0 +1,6 @@
+{{- /* Returns the framed film photos in the order of data/film.yaml, unlisted ones last. */ -}}
+{{- $photos := slice -}}
+{{- $order := hugo.Data.film.order -}}
+{{- range $order }}{{ with resources.Get (print "film/" . ".webp") }}{{ $photos = $photos | append . }}{{ end }}{{ end -}}
+{{- range sort (resources.Match "film/*.webp") "Name" }}{{ if not (in $order (path.BaseName .Name)) }}{{ $photos = $photos | append . }}{{ end }}{{ end -}}
+{{- return $photos -}}

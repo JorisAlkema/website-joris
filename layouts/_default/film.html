@@ -1,0 +1,23 @@
+{{ define "main" }}
+{{- $nl := eq .Language.Lang "nl" -}}
+<h1 class="film-title">{{ .Title }}</h1>
+{{- /* data/film.yaml sets the order. */ -}}
+{{- $photos := partial "film-photos.html" . -}}
+{{- $total := len $photos }}
+<div class="film" id="film">
+{{- range $i, $p := $photos }}
+  {{- $r := div (float $p.Width) $p.Height }}
+  {{- $set := slice }}{{ $small := "" }}
+  {{- range slice 640 1200 2000 }}{{ with resources.Get (printf "film/%d/%s" . (path.Base $p.Name)) }}
+    {{- if not $small }}{{ $small = .RelPermalink }}{{ end }}
+    {{- $set = $set | append (printf "%s %dw" .RelPermalink .Width) }}
+  {{- end }}{{ end }}
+  <a href="{{ $p.RelPermalink }}" data-r="{{ $r }}" data-w="{{ $p.Width }}" style="--r:{{ $r }}">
+    <img src="{{ $small }}" srcset="{{ delimit $set ", " }}" sizes="(min-width: 700px) 30vw, 50vw" width="{{ $p.Width }}" height="{{ $p.Height }}" alt="{{ if $nl }}Analoge foto {{ add $i 1 }} van {{ $total }}{{ else }}Film photograph {{ add $i 1 }} of {{ $total }}{{ end }}"{{ if ge $i 8 }} loading="lazy"{{ end }}>
+  </a>
+{{- end }}
+</div>
+<dialog class="film-view" id="film-view" aria-label="{{ if $nl }}Foto{{ else }}Photograph{{ end }}"><img alt=""></dialog>
+{{- $js := resources.Get "film.js" | minify }}
+<script src="{{ $js.RelPermalink }}" defer></script>
+{{ end }}

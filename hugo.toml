@@ -34,6 +34,11 @@ disableKinds = ['rss', 'taxonomy', 'term']
     name = "Sport"
     url = "/sport/"
     weight = 45
+  [[languages.nl.menu.main]]
+    identifier = "film"
+    name = "Film"
+    url = "/film/"
+    weight = 48
 
 [languages.en]
   label = "en-UK 🇬🇧"
@@ -62,6 +67,11 @@ disableKinds = ['rss', 'taxonomy', 'term']
     name = "Sport"
     url = "/en/sport/"
     weight = 45
+  [[languages.en.menu.main]]
+    identifier = "film"
+    name = "Film"
+    url = "/en/film/"
+    weight = 48
 
 # BearBlog specific settings
 [params]
