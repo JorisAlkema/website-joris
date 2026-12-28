@@ -1,13 +1,13 @@
 /* Film page: a toned wall, so the white borders read as prints. */
 :root{--bg:#e4e3e0}
 @media(prefers-color-scheme:dark){:root{--bg:#141414}}
-body{max-width:none;padding-left:0;padding-right:0}
-body>header,body>footer,.film-title{max-width:40em;margin-left:auto;margin-right:auto;box-sizing:border-box}
-body>header{width:calc(100% - 2.4em)}
-.film-note{max-width:40em;width:calc(100% - 2.4em);margin:0 auto;color:var(--mut)}
+/* Header, text and photos share one left and right edge. */
+body{--edge:clamp(14px,3vw,48px);max-width:1800px;padding:var(--edge)}
+body>header{margin-bottom:1em}
+.film-note{color:var(--mut)}
 .film-note p{margin:0;font-size:.9em}
 .film-title{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-.film{--gap:clamp(8px,1.1vw,18px);position:relative;margin:2em clamp(10px,2vw,40px) 0;columns:3 260px;column-gap:var(--gap)}
+.film{--gap:clamp(8px,1.2vw,20px);position:relative;margin-top:var(--edge);columns:3 260px;column-gap:var(--gap)}
 .film a{display:block;margin-bottom:var(--gap);aspect-ratio:var(--r);background:#fff}
 .film img{display:block;width:100%;height:100%}
 .film a:focus-visible{outline:3px solid var(--link);outline-offset:2px}
