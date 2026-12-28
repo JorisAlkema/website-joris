@@ -1,7 +1,8 @@
 {{ define "main" }}
 {{- $nl := eq .Language.Lang "nl" -}}
 <h1 class="film-title">{{ .Title }}</h1>
-{{- /* data/film.yaml sets the order. */ -}}
+{{ with .Content }}<div class="film-note">{{ . }}</div>
+{{ end }}{{- /* data/film.yaml sets the order. */ -}}
 {{- $photos := partial "film-photos.html" . -}}
 {{- $total := len $photos }}
 <div class="film" id="film">
