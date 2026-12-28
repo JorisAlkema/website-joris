@@ -1,1 +1,10 @@
-<small>{{ .Site.Copyright }}</small>
+<small>{{ .Site.Copyright }}<span id="visits" hidden> · <span id="visits-n"></span> {{ if eq .Site.Language.Lang "nl" }}bezoeken{{ else }}visits{{ end }}</span></small>
+<script>
+  fetch('https://jorisalkema.goatcounter.com/counter/TOTAL.json')
+    .then(r => r.ok ? r.json() : Promise.reject())
+    .then(d => {
+      document.getElementById('visits-n').textContent = d.count;
+      document.getElementById('visits').hidden = false;
+    })
+    .catch(() => {});
+</script>
